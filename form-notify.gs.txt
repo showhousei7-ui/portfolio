@@ -1,0 +1,111 @@
+/**
+ * Googleフォームの回答 → スプレッドシートに自動集計 → メールで通知（見本・ダミー）
+ *
+ * 使い方
+ * 1. フォームの「回答」タブ →「スプレッドシートにリンク」で回答シートを作る
+ * 2. そのスプレッドシートで「拡張機能 → Apps Script」を開き、このコードを貼る
+ * 3. 下の CONFIG を自分の環境に合わせて書き換える
+ * 4. setup() を1回だけ実行（権限の確認が出たら許可）→ 以後は自動で動く
+ *
+ * できること
+ * - 回答が来るたびに、担当者へメール（件名に区分・本文に回答内容）
+ * - 「集計」シートに区分別・日別の件数を自動で作る
+ * - 未対応が N 件たまったら、毎朝9時にまとめて知らせる
+ */
+const CONFIG = {
+  answerSheet: 'フォームの回答 1',   // フォームがつくる回答シート名
+  summarySheet: '集計',
+  statusHeader: '対応状況',           // 回答シートの右端に自動で足す列
+  categoryHeader: 'お問い合わせの種類', // 区分に使う質問（フォームの質問文と同じにする）
+  notifyTo: 'example@example.com',     // 通知先（カンマ区切りで複数可）
+  remindThreshold: 3,                  // 未対応がこの件数以上なら朝にリマインド
+};
+
+/** 最初に1回だけ実行：トリガー設定と列の準備 */
+function setup() {
+  ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
+  const ss = SpreadsheetApp.getActive();
+  ScriptApp.newTrigger('onFormSubmit_').forSpreadsheet(ss).onFormSubmit().create();
+  ScriptApp.newTrigger('morningReminder_').timeBased().atHour(9).everyDays(1).create();
+  ensureStatusColumn_();
+  rebuildSummary_();
+}
+
+/** 回答が届いたとき（トリガーから呼ばれる） */
+function onFormSubmit_(e) {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(CONFIG.answerSheet);
+  const col = ensureStatusColumn_();
+  const row = e.range.getRow();
+  sheet.getRange(row, col).setValue('未対応');
+
+  const named = e.namedValues || {};
+  const category = (named[CONFIG.categoryHeader] || ['未分類'])[0];
+  const body = Object.keys(named)
+    .map(k => `■ ${k}\n${(named[k] || []).join(', ')}`)
+    .join('\n\n');
+  MailApp.sendEmail({
+    to: CONFIG.notifyTo,
+    subject: `【フォーム】${category} の新しい回答（${row - 1}件目）`,
+    body: body + `\n\n---\nシートを開く: ${SpreadsheetApp.getActive().getUrl()}`,
+  });
+  rebuildSummary_();
+}
+
+/** 毎朝：未対応がたまっていたら知らせる */
+function morningReminder_() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(CONFIG.answerSheet);
+  const col = ensureStatusColumn_();
+  const last = sheet.getLastRow();
+  if (last < 2) return;
+  const statuses = sheet.getRange(2, col, last - 1, 1).getValues().flat();
+  const open = statuses.filter(s => s === '未対応').length;
+  if (open >= CONFIG.remindThreshold) {
+    MailApp.sendEmail(CONFIG.notifyTo, `【フォーム】未対応が${open}件あります`,
+      `未対応の回答が${open}件たまっています。\n${SpreadsheetApp.getActive().getUrl()}`);
+  }
+}
+
+/** 区分別・日別の件数を「集計」シートに作り直す */
+function rebuildSummary_() {
+  const ss = SpreadsheetApp.getActive();
+  const src = ss.getSheetByName(CONFIG.answerSheet);
+  const values = src.getDataRange().getValues();
+  if (values.length < 2) return;
+  const head = values[0];
+  const iTime = 0;
+  const iCat = head.indexOf(CONFIG.categoryHeader);
+  const iStatus = head.indexOf(CONFIG.statusHeader);
+
+  const byCat = {}, byDay = {};
+  values.slice(1).forEach(r => {
+    const cat = iCat >= 0 ? (r[iCat] || '未分類') : '未分類';
+    const done = iStatus >= 0 && r[iStatus] === '対応済み';
+    byCat[cat] = byCat[cat] || { total: 0, done: 0 };
+    byCat[cat].total++; if (done) byCat[cat].done++;
+    const day = Utilities.formatDate(new Date(r[iTime]), 'Asia/Tokyo', 'yyyy/MM/dd');
+    byDay[day] = (byDay[day] || 0) + 1;
+  });
+
+  const out = ss.getSheetByName(CONFIG.summarySheet) || ss.insertSheet(CONFIG.summarySheet);
+  out.clear();
+  const rows = [['区分', '件数', '対応済み', '未対応']];
+  Object.keys(byCat).sort().forEach(k => rows.push([k, byCat[k].total, byCat[k].done, byCat[k].total - byCat[k].done]));
+  out.getRange(1, 1, rows.length, 4).setValues(rows);
+  const days = [['日付', '件数']].concat(Object.keys(byDay).sort().map(d => [d, byDay[d]]));
+  out.getRange(1, 6, days.length, 2).setValues(days);
+  out.getRange('A1:D1').setFontWeight('bold'); out.getRange('F1:G1').setFontWeight('bold');
+}
+
+/** 回答シートの右端に「対応状況」列がなければ足す（プルダウン付き） */
+function ensureStatusColumn_() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(CONFIG.answerSheet);
+  const head = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  let col = head.indexOf(CONFIG.statusHeader) + 1;
+  if (col === 0) {
+    col = head.length + 1;
+    sheet.getRange(1, col).setValue(CONFIG.statusHeader).setFontWeight('bold');
+  }
+  const rule = SpreadsheetApp.newDataValidation().requireValueInList(['未対応', '対応中', '対応済み']).build();
+  sheet.getRange(2, col, Math.max(sheet.getMaxRows() - 1, 1), 1).setDataValidation(rule);
+  return col;
+}
