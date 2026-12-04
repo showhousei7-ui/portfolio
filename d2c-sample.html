@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【制作見本】架空スキンケアブランドの通販LP｜天沢しょう</title>
+<meta name="description" content="架空のスキンケアブランドで作った通販LP（縦長・スマホ中心）の制作見本。チャット形式の申込フォーム付き。">
+<style>
+:root{--ink:#2f2a28;--sub:#6e6460;--acc:#b9786a;--acc2:#8f5a4e;--bg:#fbf7f4;--card:#fff;--line:#eee3dc;--mint:#e9f1ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:#e9e4e0;line-height:1.8}
+.note{background:#2f2a28;color:#f3e8e2;font-size:12px;text-align:center;padding:6px 10px}
+.lp{max-width:480px;margin:0 auto;background:var(--bg);box-shadow:0 0 40px rgba(0,0,0,.08)}
+.pr{font-size:11px;color:var(--sub);padding:8px 16px 0}
+.fv{padding:18px 22px 30px;background:linear-gradient(170deg,#fff 0%,#f6ebe5 100%);position:relative;overflow:hidden}
+.fv .brand{font-size:13px;letter-spacing:.3em;color:var(--acc2);font-weight:700}
+.fv h1{font-size:30px;line-height:1.4;margin:14px 0 10px;letter-spacing:.02em}
+.fv h1 em{font-style:normal;color:var(--acc2);background:linear-gradient(transparent 62%,#f3d9d0 62%)}
+.fv p{color:var(--sub);font-size:14px}
+.bottle{margin:22px auto 6px;width:120px;height:210px;border-radius:30px 30px 18px 18px;background:linear-gradient(160deg,#fff,#efdcd3);box-shadow:inset -8px -10px 20px rgba(160,110,95,.18),0 18px 30px rgba(140,90,80,.18);position:relative}
+.bottle:before{content:"";position:absolute;left:38px;top:-34px;width:44px;height:40px;border-radius:10px 10px 4px 4px;background:#c99a8d}
+.bottle:after{content:"hadaé";position:absolute;left:0;right:0;top:86px;text-align:center;font-size:15px;letter-spacing:.25em;color:var(--acc2)}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.badges span{font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--sub)}
+.cta{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:15px;margin:20px 0 6px;font-size:16px;box-shadow:0 8px 18px rgba(185,120,106,.35);border:none;width:100%;cursor:pointer;font-family:inherit}
+.cta small{display:block;font-size:11px;font-weight:400;opacity:.9}
+.mini{font-size:11px;color:var(--sub);text-align:center}
+section{padding:34px 22px}
+h2{font-size:21px;line-height:1.5;text-align:center;margin-bottom:16px}
+h2 small{display:block;font-size:11px;letter-spacing:.25em;color:var(--acc);font-weight:700}
+.worry{background:#fff}
+.worry ul{list-style:none;display:grid;gap:10px}
+.worry li{background:var(--bg);border-radius:12px;padding:12px 14px 12px 40px;position:relative;font-size:14.5px}
+.worry li:before{content:"✓";position:absolute;left:14px;top:12px;color:var(--acc);font-weight:700}
+.turn{text-align:center;font-size:15px;color:var(--sub);padding:0 22px 26px;background:#fff}
+.turn b{color:var(--ink);font-size:17px}
+.points{display:grid;gap:14px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pt .n{font-size:11px;color:var(--acc);letter-spacing:.2em;font-weight:700}
+.pt h3{font-size:16.5px;margin:4px 0 6px}
+.pt p{font-size:14px;color:var(--sub)}
+.how{background:var(--mint)}
+.steps{counter-reset:s;display:grid;gap:10px}
+.steps div{background:#fff;border-radius:12px;padding:12px 14px 12px 48px;position:relative;font-size:14px}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:#7fa697;color:#fff;font-size:12px;display:grid;place-items:center}
+.offer{background:linear-gradient(170deg,#fff,#f6ebe5)}
+.price{background:#fff;border:2px solid var(--acc);border-radius:18px;padding:20px;text-align:center}
+.price .lab{display:inline-block;background:var(--acc);color:#fff;font-size:12px;border-radius:999px;padding:2px 12px}
+.price .big{font-size:36px;font-weight:800;color:var(--acc2);margin:6px 0 0}
+.price .big small{font-size:14px}
+.price ul{list-style:none;font-size:13px;color:var(--sub);margin-top:8px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.faq summary{font-weight:700;cursor:pointer;font-size:14.5px}
+.faq p{font-size:13.5px;color:var(--sub);margin-top:6px}
+/* chat form */
+.chat{background:#fff;border-top:1px solid var(--line)}
+.box{background:var(--bg);border-radius:18px;padding:14px;min-height:220px}
+.msg{max-width:85%;padding:10px 13px;border-radius:14px;margin:6px 0;font-size:14px;line-height:1.6;animation:in .25s ease}
+.bot{background:#fff;border:1px solid var(--line);border-top-left-radius:4px}
+.me{background:var(--acc);color:#fff;margin-left:auto;border-top-right-radius:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button{border:1.5px solid var(--acc);background:#fff;color:var(--acc2);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.opts input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;font-family:inherit}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+footer{font-size:11px;color:var(--sub);text-align:center;padding:24px 16px 90px;line-height:1.7}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(255,255,255,.95);border-top:1px solid var(--line);display:flex;justify-content:center}
+.sticky a{max-width:452px;width:100%;margin:0}
+</style>
+</head>
+<body>
+<div class="note">※これは架空のブランドで作った通販LPの制作見本です（商品・価格・成分はすべて架空）</div>
+<div class="lp">
+  <div class="pr">広告</div>
+  <div class="fv">
+    <div class="brand">hadaé</div>
+    <h1>夜のスキンケアを、<br><em>1本</em>にまとめる。</h1>
+    <p>化粧水・美容液・乳液の役割を1本に。忙しい日も、塗る手順を減らして、うるおいはそのまま。</p>
+    <div class="bottle" role="img" aria-label="商品ボトルのイメージ"></div>
+    <div class="badges"><span>無香料</span><span>アルコールフリー</span><span>朝晩使える</span></div>
+    <a class="cta" href="#chat">初回限定の定期便を見る<small>いつでも解約・休止OK</small></a>
+    <div class="mini">※商品・価格・成分はすべて架空です</div>
+  </div>
+
+  <section class="worry">
+    <h2><small>WORRY</small>こんなこと、ありませんか？</h2>
+    <ul>
+      <li>疲れて帰った夜、スキンケアの手順が多くて面倒</li>
+      <li>何本も買いそろえると、続けるのが大変</li>
+      <li>洗面台がボトルでいっぱいになる</li>
+      <li>乾燥する季節、どれを足せばいいか分からない</li>
+    </ul>
+  </section>
+  <div class="turn">だから<b>「1本で済む」</b>を、ちゃんと気持ちよく。</div>
+
+  <section>
+    <h2><small>POINT</small>hadaéが選ばれる3つの理由</h2>
+    <div class="points">
+      <div class="pt"><div class="n">POINT 01</div><h3>化粧水・美容液・乳液を1本で</h3><p>洗顔後に1本なじませるだけ。手順を減らして、毎日続けやすくしました。</p></div>
+      <div class="pt"><div class="n">POINT 02</div><h3>うるおい成分を配合（架空）</h3><p>保湿成分としてセラミド類似成分・ヒアルロン酸Naを配合。肌にうるおいを与え、乾燥を防ぎます。</p></div>
+      <div class="pt"><div class="n">POINT 03</div><h3>やさしい使い心地</h3><p>無香料・アルコールフリー。べたつきにくい、さらっとしたテクスチャーです。</p></div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2><small>HOW TO USE</small>使い方はかんたん</h2>
+    <div class="steps">
+      <div>洗顔後、手のひらに2〜3プッシュ取る</div>
+      <div>顔全体にやさしくなじませる</div>
+      <div>乾燥が気になる部分には重ねづけ</div>
+    </div>
+  </section>
+
+  <section class="offer">
+    <h2><small>SPECIAL OFFER</small>はじめての方へ</h2>
+    <div class="price">
+      <span class="lab">初回限定・定期便</span>
+      <p class="big">0,000<small>円（税込）</small></p>
+      <ul><li>2回目以降もずっと割引（架空）</li><li>お届け周期の変更・休止・解約はマイページからいつでも</li><li>回数のしばりなし</li></ul>
+    </div>
+    <a class="cta" href="#chat">チャットでかんたん申込み<small>約1分で完了</small></a>
+  </section>
+
+  <section class="faq">
+    <h2><small>Q&amp;A</small>よくある質問</h2>
+    <details><summary>敏感肌でも使えますか？</summary><p>すべての方に刺激が起きないわけではありません。気になる方は腕の内側などで試してからお使いください。</p></details>
+    <details><summary>定期便はいつでも解約できますか？</summary><p>はい。次回お届け日の〇日前までにマイページから手続きできます（架空）。</p></details>
+    <details><summary>1本でどのくらい使えますか？</summary><p>朝晩使って約1か月が目安です（架空）。</p></details>
+  </section>
+
+  <section class="chat" id="chat">
+    <h2><small>ORDER</small>チャットで申込み</h2>
+    <div class="box" id="box"></div>
+    <div class="opts" id="opts"></div>
+    <p class="mini">※見本のため、入力内容は送信・保存されません</p>
+  </section>
+
+  <footer>
+    hadaé（架空のブランド）｜制作見本：天沢しょう<br>
+    ※薬機法・景表法に配慮し、効果効能の断定・No.1表現・根拠のない比較を使わない構成にしています
+  </footer>
+</div>
+<div class="sticky"><a class="cta" href="#chat" style="padding:11px">初回限定の定期便を見る</a></div>
+
+<script>
+const box=document.getElementById('box'),opts=document.getElementById('opts');
+const data={};
+function say(t,who){const d=document.createElement('div');d.className='msg '+(who||'bot');d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight;}
+function choice(list,cb){opts.innerHTML='';list.forEach(v=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{say(v,'me');opts.innerHTML='';setTimeout(()=>cb(v),400)};opts.appendChild(b);});}
+function ask(ph,cb,check){opts.innerHTML='';const i=document.createElement('input');i.placeholder=ph;const b=document.createElement('button');b.textContent='送信';
+  const go=()=>{const v=i.value.trim();if(!v||(check&&!check(v))){i.style.borderColor='#d66';return;}say(v,'me');opts.innerHTML='';setTimeout(()=>cb(v),400)};
+  b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};opts.append(i,b);i.focus({preventScroll:true});}
+function start(){box.innerHTML='';say('こんにちは！hadaéの初回限定・定期便のお申込みをご案内します。');
+  setTimeout(()=>{say('まずは、お届けの周期を選んでください。');choice(['1か月ごと','2か月ごと'],v=>{data.cycle=v;
+    say('お名前を入力してください。');ask('例）山田 花子',v=>{data.name=v;
+      say(data.name+'様、ありがとうございます。郵便番号を入力してください。');ask('例）1234567',v=>{data.zip=v;
+        say('お支払い方法を選んでください。');choice(['クレジットカード','後払い','代金引換'],v=>{data.pay=v;
+          say('ご確認ください：'+data.cycle+'／'+data.pay+'。この内容で申し込みますか？');choice(['申し込む','最初からやり直す'],v=>{
+            if(v==='申し込む'){say('ありがとうございました！（見本のため、実際には送信されません）');choice(['もう一度試す'],start);}else start();});
+        });},v=>/^\d{7}$|^\d{3}-\d{4}$/.test(v));});});},500);}
+start();
+</script>
+</body>
+</html>
